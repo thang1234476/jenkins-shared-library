@@ -26,7 +26,7 @@ def call() {
         printf '%s:%s\\n' "$REPOSITORY" "$TAG" > image-metadata/image.txt
     '''
 
-    container('kaniko', shell: '/busybox/sh') {
+    container(name: 'kaniko', shell: '/busybox/sh') {
         withCredentials([
             usernamePassword(credentialsId: 'harbor-cred',
                 usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')
