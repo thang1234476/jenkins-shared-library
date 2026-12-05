@@ -28,7 +28,7 @@ def call() {
 
     container(name: 'kaniko', shell: '/busybox/sh') {
         withCredentials([
-            usernamePassword(credentialsId: 'harbor-cred',
+            usernamePassword(credentialsId: 'harbor-dev-cred',
                 usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')
         ]) {
             sh '''#!/busybox/sh
