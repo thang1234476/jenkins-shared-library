@@ -3,7 +3,7 @@ def call() {
     unstash 'frontend-verified-artifact'
     sh '''
         set -eu
-        test "$HARBOR_REGISTRY" = harbor.harbor.svc.cluster.local
+        test "$HARBOR_REGISTRY" = habor.thangnguyen.id.vn
         test "$HARBOR_TEST_PROJECT" = repair-shop-dev
         (cd artifacts && sha256sum -c SHA256SUMS)
         mkdir -p image-context
@@ -34,7 +34,6 @@ IMAGE=$(/busybox/cat image-metadata/image.txt)
     --context="dir://$WORKSPACE/image-context" \\
     --dockerfile="$WORKSPACE/image-context/Dockerfile" \\
     --destination="$IMAGE" \\
-    --insecure-registry="$HARBOR_REGISTRY" \\
     --digest-file="$WORKSPACE/image-metadata/digest.txt" \\
     --cache=false
 /busybox/chmod 0644 image-metadata/digest.txt
