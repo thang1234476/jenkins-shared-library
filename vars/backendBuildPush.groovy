@@ -47,7 +47,6 @@ IMAGE=$(/busybox/cat image-metadata/image.txt)
     --dockerfile="$WORKSPACE/image-context/Dockerfile" \\
     --destination="$IMAGE" \\
     --digest-file="$WORKSPACE/image-metadata/digest.txt" \\
-    --insecure-registry="$HARBOR_REGISTRY" \\
     --cache=false
 /busybox/chmod 0644 image-metadata/digest.txt
 '''
